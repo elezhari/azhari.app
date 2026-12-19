@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تنزيل تطبيق الأزهري الجديد</title>
+<style>
+body{font-family:system-ui,sans-serif;background:linear-gradient(160deg,#ecfdf5,#e0f2fe);color:#064e3b;text-align:center;padding:2rem 1rem;margin:0}
+.card{background:#fff;border:2px solid #d4af37;border-radius:20px;max-width:480px;margin:auto;padding:2rem 1.2rem;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+h1{margin:.2rem 0} .sub{color:#0f766e}
+button{background:#059669;color:#fff;border:0;border-radius:14px;padding:1rem 2rem;font-size:1.15rem;cursor:pointer;width:100%}
+button:disabled{background:#9ca3af}
+ol{text-align:right;line-height:1.9}
+#status{margin-top:1rem;color:#065f46}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>الأزهري الجديد</h1>
+<p class="sub">الأستاذ عطية خالد أبو العينين | مدرس اللغة العربية<br>01098760731</p>
+<button id="dl">تنزيل التطبيق</button>
+<p id="status"></p>
+<ol>
+<li>دوس «تنزيل التطبيق» واستنى اكتمال التنزيل.</li>
+<li>افتح الملف اللي نزل ودوس «تثبيت».</li>
+<li>لو ظهرت رسالة السماح بالتثبيت من هذا المصدر، فعّلها وارجع كمل التثبيت.</li>
+<li>لو ظهر فحص أو تحذير من جوجل (Play Protect)، ما تقلقش: التطبيق من الأستاذ عطية خالد أبو العينين، والتحذير ده بيظهر لأن التطبيق خارج متجر جوجل. دوس «المزيد من التفاصيل» وبعدين «التثبيت على أي حال»، ولو ظهر اختيار «تخطي الفحص» اختاره وكمل.</li>
+<li>دوس «تثبيت» واستنى لحد ما يخلص، وبعدين دوس «فتح».</li>
+<li>سجل اسمك وسنك وسنتك الدراسية في الملف الشخصي ودوس «تأكيد».</li>
+</ol>
+<p class="sub">نزّل التطبيق من الرابط ده بس اللي وصلك من الأستاذ عطية، وما تنزلش نسخ من روابط تانية.</p>
+</div>
+<script>
+document.getElementById('dl').onclick=async()=>{
+ const btn=document.getElementById('dl'),st=document.getElementById('status');
+ btn.disabled=true;st.textContent='جاري تجهيز التنزيل...';
+ try{
+  let b64='';
+  for(let i=0;i<10;i++){
+   st.textContent='جاري تجهيز التنزيل... '+(i+1)+' من 10';
+   const r=await fetch('part-'+String(i).padStart(2,'0')+'.b64');if(!r.ok)throw new Error(r.status);
+   b64+=(await r.text()).replace(/\s/g,'');
+  }
+  const bin=atob(b64),bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
+  const a=document.createElement('a');a.href=url;a.download='azhari-app-v15.apk';a.click();
+  st.textContent='بدأ التنزيل، افتح الملف وثبته.';
+ }catch(e){st.textContent='تعذر التنزيل، حاول مرة تانية.';}
+ btn.disabled=false;
+};
+</script>
+</body>
+</html>
