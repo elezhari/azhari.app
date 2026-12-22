@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>اختبار عربي أولى إعدادي عام | الأزهري</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --emerald:#059669; --emerald-d:#047857; --teal:#0d9488; --sky:#0284c7;
+    --gold:#d97706; --gold-l:#f59e0b; --orange:#ea580c;
+    --ink:#12312b; --muted:#52706a; --line:#d7ece6; --bg:#f2faf7;
+    --card:#ffffff; --good:#059669; --bad:#dc2626; --partial:#d97706;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:"Tajawal",system-ui,sans-serif; color:var(--ink);
+    background:
+      radial-gradient(700px 340px at 85% -80px, rgba(45,212,191,.35), transparent 60%),
+      radial-gradient(640px 320px at 8% 120px, rgba(56,189,248,.28), transparent 60%),
+      var(--bg);
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    line-height:1.75;
+  }
+  h1,h2,h3,.font-h{font-family:"Cairo","Tajawal",sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:16px 14px 56px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;border-radius:26px;color:#fff;
+    background:linear-gradient(135deg,#047857 0%,#0d9488 45%,#0284c7 100%);
+    padding:28px 24px 24px; box-shadow:0 16px 38px rgba(4,120,87,.28);
+  }
+  .hero::after{content:"";position:absolute;inset:auto -60px -110px auto;width:280px;height:280px;border-radius:50%;
+    background:radial-gradient(circle,rgba(245,158,11,.55),rgba(245,158,11,0) 68%)}
+  .hero::before{content:"";position:absolute;inset:-90px auto auto -70px;width:240px;height:240px;border-radius:50%;
+    border:34px solid rgba(255,255,255,.10)}
+  .brand{position:relative;z-index:1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .brand .mark{width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,#fbbf24,#f59e0b);
+    display:grid;place-items:center;font-family:"Cairo";font-weight:900;font-size:26px;color:#064e3b;
+    box-shadow:0 8px 18px rgba(0,0,0,.22)}
+  .brand .who{font-family:"Cairo";font-weight:800;font-size:19px;line-height:1.35}
+  .brand .who small{display:block;font-family:"Tajawal";font-weight:500;font-size:14px;opacity:.92}
+  .hero h1{position:relative;z-index:1;margin:18px 0 4px;font-size:clamp(28px,6vw,42px);font-weight:900;line-height:1.3}
+  .hero p{position:relative;z-index:1;margin:0;font-size:17px;opacity:.96;max-width:620px}
+  .chips{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;
+    padding:5px 14px;font-weight:700;font-size:14.5px;backdrop-filter:blur(2px)}
+  .chip.gold{background:linear-gradient(145deg,#fbbf24,#f59e0b);color:#451a03;border-color:transparent}
+
+  /* ---------- Cards / start ---------- */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;
+    padding:22px;margin-top:18px;box-shadow:0 8px 24px rgba(6,78,59,.07)}
+  .card h2{margin:0 0 6px;font-size:22px;font-weight:800;color:var(--emerald-d)}
+  .hint{color:var(--muted);margin:0 0 14px;font-size:15.5px}
+  label.flabel{display:block;font-weight:800;margin-bottom:8px;font-size:16px}
+  input[type=text]{
+    width:100%;min-height:54px;border:2px solid var(--line);border-radius:14px;padding:10px 16px;
+    font:inherit;font-size:18px;font-weight:700;color:var(--ink);background:#fbfffd;outline:none}
+  input[type=text]:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(13,148,136,.15)}
+  .err{color:var(--bad);font-weight:700;font-size:14.5px;margin-top:8px;display:none}
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:16px 0 4px}
+  .rule{background:#f0fdf9;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
+  .rule b{color:var(--emerald-d)}
+  .btn{
+    appearance:none;border:0;cursor:pointer;font:inherit;font-family:"Cairo";font-weight:800;
+    border-radius:16px;min-height:56px;padding:12px 28px;font-size:18px;
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;
+    transition:transform .12s ease, box-shadow .12s ease}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;width:100%;margin-top:18px;
+    box-shadow:0 12px 24px rgba(234,88,12,.30);font-size:20px}
+  .btn-green{background:linear-gradient(135deg,#059669,#0d9488);color:#fff;box-shadow:0 10px 22px rgba(5,150,105,.28)}
+  .btn-ghost{background:#fff;color:var(--emerald-d);border:2px solid var(--teal)}
+  .btn-wa{background:#22c55e;color:#fff;box-shadow:0 10px 22px rgba(34,197,94,.28)}
+
+  /* ---------- Progress ---------- */
+  .progress-bar{position:sticky;top:0;z-index:30;margin:18px -14px 0;padding:10px 14px;
+    background:rgba(242,250,247,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .progress-inner{max-width:880px;margin:0 auto}
+  .progress-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800;font-size:15px}
+  .progress-top .student{color:var(--emerald-d);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .track{height:12px;border-radius:999px;background:#dcefe9;overflow:hidden;margin-top:7px}
+  .fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#10b981,#14b8a6,#f59e0b);
+    transition:width .35s ease}
+
+  /* ---------- Sections & questions ---------- */
+  .section-head{display:flex;align-items:center;gap:12px;margin:30px 2px 12px}
+  .section-head .num{flex:0 0 auto;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
+    background:linear-gradient(145deg,#0d9488,#0284c7);color:#fff;font-family:"Cairo";font-weight:900;font-size:18px}
+  .section-head h2{margin:0;font-size:23px;font-weight:900;color:var(--ink)}
+  .section-head .sub{color:var(--muted);font-size:14.5px;font-weight:700}
+  .passage{background:linear-gradient(180deg,#fffbeb,#ffffff);border:1.5px solid #fde68a;border-radius:18px;
+    padding:18px 20px;margin-bottom:14px;box-shadow:0 6px 18px rgba(217,119,6,.08)}
+  .passage .ptitle{font-family:"Cairo";font-weight:900;color:var(--gold);font-size:17px;margin-bottom:6px}
+  .passage p{margin:0;font-size:17.5px;line-height:1.95}
+  .passage .verse{font-family:"Cairo";font-weight:700;font-size:18px;line-height:2.05;text-align:center}
+  .passage .verse span{display:block}
+
+  .q{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 18px 16px;margin-bottom:14px;
+    box-shadow:0 5px 16px rgba(6,78,59,.05)}
+  .q.answered{border-color:#6ee7b7}
+  .q-top{display:flex;align-items:flex-start;gap:11px;margin-bottom:12px}
+  .q-no{flex:0 0 auto;min-width:38px;height:38px;padding:0 8px;border-radius:12px;display:grid;place-items:center;
+    background:#ecfdf5;color:var(--emerald-d);font-family:"Cairo";font-weight:900;font-size:16px;border:1.5px solid #a7f3d0}
+  .q-text{font-size:17.5px;font-weight:700;line-height:1.8;padding-top:3px}
+  .q-type{flex:0 0 auto;margin-inline-start:auto;font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 11px}
+  .q-type.mcq{background:#e0f2fe;color:#075985}
+  .q-type.essay{background:#fef3c7;color:#92400e}
+  .opts{display:grid;gap:9px}
+  @media(min-width:640px){.opts.two{grid-template-columns:1fr 1fr}}
+  .opt{display:flex;align-items:center;gap:11px;border:2px solid var(--line);border-radius:14px;
+    padding:11px 14px;cursor:pointer;font-size:16.5px;font-weight:600;background:#fcfffe;min-height:52px;
+    transition:border-color .12s, background .12s}
+  .opt:hover{border-color:#5eead4}
+  .opt input{width:21px;height:21px;accent-color:var(--emerald);flex:0 0 auto;margin:0}
+  .opt .letter{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    background:#f0fdf9;border:1.5px solid var(--line);font-family:"Cairo";font-weight:800;font-size:14px;color:var(--teal)}
+  .opt.sel{border-color:var(--emerald);background:#ecfdf5}
+  .opt.sel .letter{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+  textarea{width:100%;min-height:92px;border:2px solid var(--line);border-radius:14px;padding:12px 15px;
+    font:inherit;font-size:17px;line-height:1.8;color:var(--ink);background:#fffdf7;resize:vertical;outline:none}
+  textarea:focus{border-color:var(--gold-l);box-shadow:0 0 0 4px rgba(245,158,11,.16)}
+  .essay-note{font-size:13.5px;color:var(--muted);margin-top:7px;font-weight:600}
+
+  .submit-zone{margin-top:26px;text-align:center}
+  .submit-zone .btn-primary{max-width:520px}
+  .submit-note{color:var(--muted);font-size:14.5px;font-weight:700;margin-top:10px}
+
+  /* ---------- Modal ---------- */
+  .modal-bg{position:fixed;inset:0;background:rgba(6,40,32,.55);z-index:60;display:none;
+    align-items:center;justify-content:center;padding:18px}
+  .modal-bg.open{display:flex}
+  .modal{background:#fff;border-radius:22px;padding:26px 22px;max-width:440px;width:100%;text-align:center;
+    box-shadow:0 24px 60px rgba(0,0,0,.3)}
+  .modal h3{margin:0 0 8px;font-size:22px;font-weight:900}
+  .modal p{margin:0 0 20px;color:var(--muted);font-size:16px}
+  .modal .row{display:flex;gap:10px;flex-wrap:wrap}
+  .modal .row .btn{flex:1;min-height:52px;font-size:16.5px;padding:10px 14px}
+
+  /* ---------- Results ---------- */
+  .result-hero{text-align:center;padding:30px 22px 24px}
+  .ring-wrap{position:relative;width:176px;height:176px;margin:6px auto 4px}
+  .ring-wrap svg{transform:rotate(-90deg)}
+  .ring-bg{fill:none;stroke:#dcefe9;stroke-width:15}
+  .ring-fg{fill:none;stroke:url(#ringGrad);stroke-width:15;stroke-linecap:round;transition:stroke-dashoffset 1s ease}
+  .ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring-center .score{font-family:"Cairo";font-weight:900;font-size:44px;line-height:1.1;color:var(--emerald-d)}
+  .ring-center .of{font-weight:800;color:var(--muted);font-size:15px}
+  .pct{font-family:"Cairo";font-weight:900;font-size:26px;color:var(--gold);margin-top:2px}
+  .verdict{font-size:19px;font-weight:800;margin:6px auto 2px;max-width:560px}
+  .breakdown{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:16px}
+  .b-chip{border-radius:14px;padding:9px 16px;font-weight:800;font-size:15px;border:1.5px solid var(--line);background:#f8fffc}
+  .b-chip b{font-family:"Cairo";font-size:17px}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+  .actions .btn{flex:1 1 200px;max-width:300px;min-height:54px;font-size:16.5px}
+
+  .review-head{margin:32px 2px 6px;font-size:24px;font-weight:900}
+  .review-sub{color:var(--muted);font-weight:700;margin:0 2px 16px;font-size:15px}
+  .r-q{border-radius:18px;padding:17px 18px;margin-bottom:13px;border:1.5px solid var(--line);background:#fff}
+  .r-q.good{border-color:#6ee7b7;background:linear-gradient(180deg,#f0fdf9,#fff 55%)}
+  .r-q.bad{border-color:#fecaca;background:linear-gradient(180deg,#fef2f2,#fff 55%)}
+  .r-q.part{border-color:#fcd34d;background:linear-gradient(180deg,#fffbeb,#fff 55%)}
+  .r-top{display:flex;align-items:flex-start;gap:11px}
+  .r-badge{flex:0 0 auto;font-family:"Cairo";font-weight:900;font-size:13.5px;border-radius:999px;padding:4px 13px;color:#fff}
+  .good .r-badge{background:var(--good)} .bad .r-badge{background:var(--bad)} .part .r-badge{background:var(--partial)}
+  .r-qtext{font-weight:800;font-size:16.5px;line-height:1.75}
+  .r-pts{margin-inline-start:auto;flex:0 0 auto;font-family:"Cairo";font-weight:900;font-size:16px}
+  .good .r-pts{color:var(--good)} .bad .r-pts{color:var(--bad)} .part .r-pts{color:var(--partial)}
+  .r-line{margin-top:10px;font-size:15.5px}
+  .r-line .lbl{font-weight:800;color:var(--muted)}
+  .r-line .mine-bad{color:var(--bad);font-weight:700}
+  .r-line .mine-good{color:var(--good);font-weight:700}
+  .r-line .model{color:var(--emerald-d);font-weight:800}
+  .r-empty{color:var(--bad);font-weight:700}
+
+  footer{text-align:center;color:var(--muted);font-size:14.5px;font-weight:700;margin-top:34px;line-height:1.9}
+  footer b{color:var(--emerald-d)}
+  .hidden{display:none !important}
+  @media(max-width:520px){
+    .hero{padding:22px 17px 20px}
+    .card{padding:18px 15px}
+    .q{padding:15px 13px}
+    .q-text{font-size:16.5px}
+    .passage p{font-size:16.5px}
+    .passage .verse{font-size:16.5px}
+    .brand .who{font-size:17px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ======= Hero ======= -->
+  <header class="hero">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">ع</div>
+      <div class="who">الأزهري
+        <small>الأستاذ عطية خالد أبو العينين · 01098760731</small>
+      </div>
+    </div>
+    <h1>اختبار اللغة العربية</h1>
+    <p>الصف الأول الإعدادي العام — الترم الأول. اختبار شامل في القراءة والنصوص والنحو والبلاغة والإملاء، يُصحَّح فورًا بمجرد التسليم.</p>
+    <div class="chips">
+      <span class="chip gold">25 سؤالًا · 25 درجة</span>
+      <span class="chip">18 سؤالًا اختياريًا</span>
+      <span class="chip">7 أسئلة مقالية</span>
+      <span class="chip">تصحيح فوري</span>
+    </div>
+  </header>
+
+  <!-- ======= Start ======= -->
+  <section id="startScreen" class="card" aria-label="بدء الاختبار">
+    <h2>قبل ما تبدأ يا بطل</h2>
+    <p class="hint">اكتب اسمك كاملًا، ثم اضغط «ابدأ الاختبار». الأسئلة المقالية تُصحَّح بأقرب إجابة: اكتب الفكرة بكلماتك، ولا تقلق من الهمزات أو التشكيل.</p>
+    <label class="flabel" for="studentName">اسم الطالب</label>
+    <input type="text" id="studentName" placeholder="مثال: محمد أحمد علي" autocomplete="name" maxlength="60">
+    <div class="err" id="nameErr">من فضلك اكتب اسمك أولًا حتى تظهر نتيجتك باسمك.</div>
+    <div class="rules">
+      <div class="rule"><b>الاختياري:</b> اختر إجابة واحدة من أربعة اختيارات، وكل سؤال بدرجة.</div>
+      <div class="rule"><b>المقالي:</b> اكتب إجابة قصيرة واضحة، وتُمنح درجة كاملة أو نصف درجة بحسب اكتمال الفكرة.</div>
+      <div class="rule"><b>النتيجة:</b> تظهر درجتك وتصحيح كل سؤال فور التسليم، ويمكنك إعادة المحاولة.</div>
+    </div>
+    <button class="btn btn-primary" id="startBtn" type="button">ابدأ الاختبار</button>
+  </section>
+
+  <!-- ======= Exam ======= -->
+  <section id="examScreen" class="hidden" aria-label="أسئلة الاختبار">
+    <div class="progress-bar">
+      <div class="progress-inner">
+        <div class="progress-top">
+          <span class="student" id="progressStudent"></span>
+          <span id="progressText">أجبت عن 0 من 25</span>
+        </div>
+        <div class="track"><div class="fill" id="progressFill"></div></div>
+      </div>
+    </div>
+    <div id="examBody"></div>
+    <div class="submit-zone">
+      <button class="btn btn-primary" id="submitBtn" type="button">تسليم الاختبار وعرض النتيجة</button>
+      <div class="submit-note" id="submitNote">راجع إجاباتك جيدًا قبل التسليم، فالنتيجة تظهر فورًا.</div>
+    </div>
+  </section>
+
+  <!-- ======= Results ======= -->
+  <section id="resultScreen" class="hidden" aria-label="نتيجة الاختبار">
+    <div class="card result-hero">
+      <h2 id="resultTitle">نتيجتك</h2>
+      <div class="ring-wrap" role="img" id="ringWrap" aria-label="">
+        <svg width="176" height="176" viewBox="0 0 176 176">
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#10b981"></stop>
+              <stop offset="55%" stop-color="#14b8a6"></stop>
+              <stop offset="100%" stop-color="#f59e0b"></stop>
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="88" cy="88" r="78"></circle>
+          <circle class="ring-fg" id="ringFg" cx="88" cy="88" r="78"></circle>
+        </svg>
+        <div class="ring-center">
+          <div class="score" id="scoreNum">0</div>
+          <div class="of">من 25 درجة</div>
+        </div>
+      </div>
+      <div class="pct" id="scorePct"></div>
+      <p class="verdict" id="verdict"></p>
+      <div class="breakdown">
+        <span class="b-chip">الاختياري: <b id="mcqScore"></b> من 18</span>
+        <span class="b-chip">المقالي: <b id="essayScore"></b> من 7</span>
+        <span class="b-chip">وقت الحل: <b id="elapsed"></b></span>
+      </div>
+      <div class="actions">
+        <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">إرسال النتيجة واتساب للأستاذ</a>
+        <button class="btn btn-ghost" id="copyBtn" type="button">نسخ النتيجة</button>
+        <button class="btn btn-green" id="retryBtn" type="button">إعادة المحاولة</button>
+      </div>
+      <div class="submit-note" id="copyNote"></div>
+    </div>
+
+    <h2 class="review-head">تصحيح الاختبار سؤالًا سؤالًا</h2>
+    <p class="review-sub">راجع إجابتك بجانب الإجابة الصحيحة أو النموذجية، وانتبه للأسئلة التي نقصت فيها درجتك.</p>
+    <div id="reviewBody"></div>
+  </section>
+
+  <footer>
+    <b>الأزهري</b> — الأستاذ عطية خالد أبو العينين · للتواصل: 01098760731<br>
+    ركّز يا مولانا، فكل سؤال تحلّه اليوم خطوة نحو التفوق.
+  </footer>
+</div>
+
+<!-- ======= Confirm modal ======= -->
+<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">لسه فيه أسئلة فاضية</h3>
+    <p id="modalText"></p>
+    <div class="row">
+      <button class="btn btn-green" id="modalBack" type="button">أكمل الحل</button>
+      <button class="btn btn-ghost" id="modalSubmit" type="button">سلّم على أي حال</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ================= بيانات الاختبار =================
+   18 اختياريًا (72%) + 7 مقاليًا (28%) = 25 سؤالًا / 25 درجة */
+var SECTIONS = [
+  {
+    title: "القراءة", sub: "أسطورة مصرية — البطل أحمد المنسي",
+    passage: { title: "اقرأ الفقرة الآتية ثم أجب:", kind: "prose",
+      text: "وقف البطل أحمد المنسي في وجه الإرهاب مدافعًا عن أرض مصر وكرامة أهلها، فلم يتراجع أمام الخطر، وظل ثابتًا مع جنوده حتى نال الشهادة. وقد صار المنسي رمزًا للبطولة والفداء، لأن الوطنية الحقة ليست كلمات تُقال، بل مواقف تثبت عند الشدة، وعمل مخلص في كل موقع يخدم الوطن ويرفع رايته." }
+  },
+  {
+    title: "القراءة", sub: "رحمة تداوي وعلم يضيء — ابن النفيس",
+    passage: { title: "اقرأ الفقرة الآتية ثم أجب:", kind: "prose",
+      text: "جمع ابن النفيس بين العلم والرحمة، فكان طبيبًا يعالج مرضاه برفق، وعالمًا اكتشف الدورة الدموية الصغرى قبل علماء أوروبا بقرون. ولم يحتكر علمه لنفسه، بل ألّف الكتب وعلّم تلاميذه، فصار مثلًا للعالم الذي يضيء بعلمه حياة الناس، ويداوي برحمته آلامهم." }
+  },
+  {
+    title: "النصوص", sub: "وجه الوطن — فاروق جويدة",
+    passage: { title: "قال الشاعر فاروق جويدة:", kind: "verse",
+      lines: ["رسمنا على القلب وجه الوطنْ — نخيلًا ونيلًا وشعبًا أصيلًا",
+              "وصُنّاك يا مصر طول الزمنْ — ليبقى شبابك جيلًا فجيلًا"] }
+  },
+  {
+    title: "النصوص", sub: "شباب اليوم صناع الغد — إبراهيم ناجي",
+    passage: { title: "قال الشاعر إبراهيم ناجي:", kind: "verse",
+      lines: ["تعالوا نقل للصعب أهلًا فإننا — شباب ألِفنا الصعب والمطلب الوعرا",
+              "شباب إذا نامت عيون فإننا — بكرنا بكور الطير نستقبل الفجرا"] }
+  },
+  {
+    title: "النحو", sub: "اقرأ الفقرة واستخرج المطلوب",
+    passage: { title: "اقرأ الفقرة الآتية ثم أجب:", kind: "prose",
+      text: "ظن الطالب النجاح سهلًا، فاجتهد في دروسه، وكتب واجبه، وسعى إلى التفوق، وقرأ قصص الأبطال، ووعد أهله بالتفوق، وقال الحق دائمًا، ومدّ يده لمساعدة زملائه، ففرح بنتيجته، واستعد لامتحانه جيدًا." }
+  },
+  { title: "البلاغة", sub: "التشبيه وأنواع الأسلوب", passage: null },
+  {
+    title: "النصوص", sub: "دعاء شاعرة — جليلة رضا",
+    passage: { title: "قالت الشاعرة جليلة رضا:", kind: "verse",
+      lines: ["يا رب أعطِ السائل المحروم أسباب السرور",
+              "أطفئ وقود الحرب في الدول المؤججة السعير"] }
+  },
+  { title: "الإملاء", sub: "الهمزة المتوسطة", passage: null }
+];
+
+/* type: mcq | essay — sec: رقم القسم — ans: رقم الاختيار الصحيح (يبدأ من صفر)
+   groups: مجموعات الكلمات المفتاحية للمقالي (أي بديل داخل المجموعة يكفي) */
+var QUESTIONS = [
+  { sec:0, type:"mcq", q:"معنى كلمة «الفداء» في الفقرة:",
+    opts:["التضحية بالنفس من أجل الوطن","طلب الشهرة","الاستسلام","الهروب"], ans:0 },
+  { sec:0, type:"mcq", q:"الفكرة الرئيسة في الفقرة هي:",
+    opts:["الجنود في الصحراء","الإرهاب خطر","الوطنية مواقف وفداء لا كلمات فقط","الشهادة نهاية كل بطل"], ans:2 },
+  { sec:0, type:"essay", q:"ما الصفة التي جعلت المنسي رمزًا للبطولة؟ اذكر دليلًا من الفقرة.",
+    model:"الثبات أمام الخطر وعدم التراجع؛ فقد ظل ثابتًا مع جنوده حتى نال الشهادة.",
+    groups:[["ثبات","ثابت","لم يتراجع","لا يتراجع","عدم التراجع","صمود","صامد","شجاع","بطول","فداء","تضحيه","وطنيه"],
+            ["شهاده","جنود","دفاع","مدافع","ارض مصر","الارهاب","خطر","كرامه"]],
+    need:2 },
+
+  { sec:1, type:"mcq", q:"أهم ما يميّز ابن النفيس كما فهمت من الفقرة:",
+    opts:["احتكر علمه لنفسه","اكتشف الدورة الدموية الكبرى","جمع بين العلم والرحمة ونفع الناس","سافر إلى أوروبا"], ans:2 },
+  { sec:1, type:"mcq", q:"علاقة جملة «فصار مثلًا للعالم» بما قبلها:",
+    opts:["نتيجة","تفصيل","استدراك","تعليل"], ans:0 },
+  { sec:1, type:"essay", q:"كيف جمع ابن النفيس بين الرحمة والعلم؟ اذكر مظهرين.",
+    model:"عالج مرضاه برفق ورحمة، واكتشف الدورة الدموية الصغرى، وألّف الكتب وعلّم تلاميذه ولم يحتكر علمه.",
+    groups:[["رفق","رحم","مرض","يداوي","يعالج","علاج"],
+            ["دوره دمويه","صغرى","اكتشف","اكتشاف"],
+            ["الف الكتب","تاليف","علم تلاميذ","تعليم تلاميذ","لم يحتكر","لا يحتكر","نشر علم","شارك علم"]],
+    need:2 },
+
+  { sec:2, type:"mcq", q:"معنى «صُنّاك» في البيت الثاني:",
+    opts:["نسيناك","زرناك","رسمناك","حفظناك وحميناك"], ans:3 },
+  { sec:2, type:"mcq", q:"جمال التعبير في «رسمنا على القلب وجه الوطن»:",
+    opts:["شبّه القلب بالنخيل","صوّر الوطن إنسانًا له وجه، والقلب صفحة يُرسم عليها","جعل الوطن يتكلم","تكرار فقط لا جمال فيه"], ans:1 },
+  { sec:2, type:"essay", q:"ما دلالة قول الشاعر: «نخيلًا ونيلًا وشعبًا أصيلًا»؟",
+    model:"تدل على مقومات الوطن ورموزه: النخيل رمز الشموخ، والنيل رمز العطاء والحياة، والشعب رمز العراقة والأصالة.",
+    groups:[["مقومات","رموز","رمز","عناصر الوطن"],
+            ["شموخ","نخيل","عزه"],
+            ["عطاء","حياه","نيل","خير"],
+            ["عراقه","اصاله","اصيل","شعب","حضاره"]],
+    need:2 },
+
+  { sec:3, type:"mcq", q:"معنى «ألِفنا» في البيت الأول:",
+    opts:["طلبنا","خفنا","نسينا","تعودنا واعتددنا"], ans:3 },
+  { sec:3, type:"mcq", q:"نوع الأسلوب في «تعالوا نقل للصعب أهلًا»:",
+    opts:["خبري نفي","إنشائي استفهام","إنشائي أمر غرضه الحث والتشجيع","خبري تقرير"], ans:2 },
+  { sec:3, type:"essay", q:"ما جمال التعبير في «بكرنا بكور الطير نستقبل الفجرا»؟",
+    model:"تشبيه الشباب بالطير في الاستيقاظ المبكر والنشاط واليقظة والجد.",
+    special:"bird" },
+
+  { sec:4, type:"mcq", q:"الفعل اللازم في الفقرة هو:",
+    opts:["اجتهد","مدّ","قرأ","كتب"], ans:0 },
+  { sec:4, type:"mcq", q:"الفعل «ظن» في أول الفقرة:",
+    opts:["ناسخ يرفع الخبر","فعل لازم","فعل متعدٍّ ينصب مفعولين أصلهما المبتدأ والخبر","ينصب مفعولًا واحدًا"], ans:2 },
+  { sec:4, type:"mcq", q:"الفعل المزيد في الفقرة هو:",
+    opts:["فرح","سعى","كتب","استعد"], ans:3 },
+  { sec:4, type:"mcq", q:"الفعل الصحيح المضعّف في الفقرة هو:",
+    opts:["وعد","مدّ","قرأ","قال"], ans:1 },
+  { sec:4, type:"mcq", q:"الفعل المعتل الناقص في الفقرة هو:",
+    opts:["وعد","كتب","سعى","قال"], ans:2 },
+  { sec:4, type:"mcq", q:"إعراب كلمة «سهلًا» في جملة «ظن الطالب النجاح سهلًا»:",
+    opts:["مفعول به أول","خبر مرفوع","حال","مفعول به ثانٍ منصوب"], ans:3 },
+  { sec:4, type:"essay", q:"استخرج من الفقرة فعلًا معتلًّا مثالًا وآخر أجوف، وبيّن سبب تسمية كلٍّ منهما.",
+    model:"المثال: «وعد» لأن أوله حرف علة، والأجوف: «قال» لأن وسطه حرف علة.",
+    groups:[["وعد"],["قال"]], need:2 },
+  { sec:4, type:"essay", q:"صوّب الخطأ في جملة: «ظننت الطالب مجتهد»، مع التعليل.",
+    model:"الصواب: «ظننت الطالب مجتهدًا»؛ لأن «ظن» تنصب مفعولين أصلهما المبتدأ والخبر.",
+    groups:[["مجتهدا"],["مفعولين","مفعولان","ينصب","تنصب","منصوب","نصب"]], need:2 },
+
+  { sec:5, type:"mcq", q:"وجه الشبه في قولنا: «العلم كالنور يهدي صاحبه» هو:",
+    opts:["الهداية والإرشاد","النور","العلم","الصاحب"], ans:0 },
+  { sec:5, type:"essay", q:"حدّد نوع الأسلوب وبيّن العلاقة بين الجملتين: «اجتهد في دروسك، فإن الاجتهاد طريق التفوق».",
+    model:"«اجتهد» أسلوب إنشائي أمر غرضه النصح والحث، و«إن الاجتهاد طريق التفوق» أسلوب خبري مؤكد بـ«إن»، والعلاقة بينهما التعليل.",
+    groups:[["انشائي","امر"],["تعليل","سبب","لان"]], need:2 },
+
+  { sec:6, type:"mcq", q:"معنى كلمة «المؤججة» في البيت الثاني:",
+    opts:["فقيرة","المشتعلة الملتهبة","بعيدة","هادئة"], ans:1 },
+  { sec:6, type:"mcq", q:"الغرض من الأمر في «أعطِ» و«أطفئ»:",
+    opts:["الدعاء والتضرع إلى الله","التمني","الإلزام","النصح للبشر"], ans:0 },
+
+  { sec:7, type:"mcq", q:"الكلمة التي كُتبت همزتها المتوسطة على الواو هي:",
+    opts:["سأل","مؤمن","رئيس","رأس"], ans:1 }
+];
+
+var LETTERS = ["أ","ب","ج","د"];
+var studentName = "", startTime = 0, lastResultText = "";
+
+/* ============ تطبيع النص العربي للمطابقة المرنة ============
+   يتجاهل: التشكيل والتطويل وعلامات الترقيم والمسافات الزائدة،
+   ويوحّد: أ إ آ ← ا ، ؤ ← و ، ئ ← ي ، ة ← ه ، ى ← ي */
+function norm(s){
+  return (s || "").toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/ؤ/g, "و")
+    .replace(/ئ/g, "ي")
+    .replace(/ة/g, "ه")
+    .replace(/ى/g, "ي")
+    .replace(/[^a-z0-9\u0621-\u064A\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+function matchAlt(answerNorm, tokens, alt){
+  var a = norm(alt);
+  if(!a) return false;
+  if(a.indexOf(" ") > -1) return answerNorm.indexOf(a) > -1;
+  if(a.length <= 3){ /* كلمات قصيرة: تُطابَق في أول الكلمة بعد حذف السوابق، حتى لا تُحتسب داخل كلمة أخرى مثل «مقال» */
+    var prefixes = ["وال","فال","بال","كال","لل","ال","و","ف","ب","ل","ك"];
+    for(var i=0;i<tokens.length;i++){
+      var t = tokens[i];
+      if(t.indexOf(a) === 0) return true;
+      for(var j=0;j<prefixes.length;j++){
+        var p = prefixes[j];
+        if(t.indexOf(p) === 0 && t.slice(p.length).indexOf(a) === 0) return true;
+      }
+    }
+    return false;
+  }
+  return answerNorm.indexOf(a) > -1;
+}
+function groupHit(answerNorm, tokens, group){
+  for(var i=0;i<group.length;i++) if(matchAlt(answerNorm, tokens, group[i])) return true;
+  return false;
+}
+/* درجة المقالي: 1 كاملة، 0.5 جزئية، 0 غير كافية */
+function gradeEssay(q, answer){
+  var a = norm(answer);
+  if(!a) return 0;
+  var tokens = a.split(" ");
+  if(q.special === "bird"){
+    var tashbih = groupHit(a, tokens, ["تشبيه","شبه","شبّه","صوّر","صور"]);
+    var bird    = groupHit(a, tokens, ["طير","طيور"]);
+    var early   = groupHit(a, tokens, ["مبكر","بكور","استيقاظ","نشاط","يقظه","جد","فجر"]);
+    if((tashbih && (bird || early)) || (bird && early)) return 1;
+    if(tashbih || bird || early) return 0.5;
+    return 0;
+  }
+  var hits = 0;
+  for(var i=0;i<q.groups.length;i++) if(groupHit(a, tokens, q.groups[i])) hits++;
+  if(hits >= q.need) return 1;
+  if(hits >= 1) return 0.5;
+  return 0;
+}
+
+/* ================= بناء الأسئلة ================= */
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function buildExam(){
+  var html = "", lastSec = -1;
+  QUESTIONS.forEach(function(q, i){
+    if(q.sec !== lastSec){
+      lastSec = q.sec;
+      var s = SECTIONS[q.sec];
+      html += '<div class="section-head"><div class="num">' + (q.sec+1) + '</div><div>' +
+              '<h2>' + esc(s.title) + '</h2><div class="sub">' + esc(s.sub) + '</div></div></div>';
+      if(s.passage){
+        html += '<div class="passage"><div class="ptitle">' + esc(s.passage.title) + '</div>';
+        if(s.passage.kind === "verse"){
+          html += '<div class="verse">' + s.passage.lines.map(function(l){ return "<span>" + esc(l) + "</span>"; }).join("") + "</div>";
+        } else {
+          html += "<p>" + esc(s.passage.text) + "</p>";
+        }
+        html += "</div>";
+      }
+    }
+    html += '<div class="q" id="q' + i + '"><div class="q-top">' +
+            '<div class="q-no">' + (i+1) + '</div>' +
+            '<div class="q-text">' + esc(q.q) + '</div>' +
+            '<span class="q-type ' + q.type + '">' + (q.type === "mcq" ? "اختياري · درجة" : "مقالي · درجة") + "</span></div>";
+    if(q.type === "mcq"){
+      var two = q.opts.every(function(o){ return o.length <= 22; });
+      html += '<div class="opts' + (two ? " two" : "") + '">';
+      q.opts.forEach(function(o, j){
+        html += '<label class="opt"><input type="radio" name="q' + i + '" value="' + j + '" aria-label="' + esc(o) + '">' +
+                '<span class="letter">' + LETTERS[j] + "</span><span>" + esc(o) + "</span></label>";
+      });
+      html += "</div>";
+    } else {
+      html += '<textarea id="essay' + i + '" placeholder="اكتب إجابتك هنا بكلماتك..." aria-label="إجابة السؤال ' + (i+1) + '"></textarea>' +
+              '<div class="essay-note">اكتب الفكرة الأساسية بوضوح؛ تُقبل الصياغات القريبة ولا يؤثر اختلاف الهمزات أو التشكيل.</div>';
+    }
+    html += "</div>";
+  });
+  document.getElementById("examBody").innerHTML = html;
+
+  QUESTIONS.forEach(function(q, i){
+    if(q.type === "mcq"){
+      var radios = document.querySelectorAll('input[name="q' + i + '"]');
+      radios.forEach(function(r){
+        r.addEventListener("change", function(){
+          radios.forEach(function(x){ x.closest(".opt").classList.toggle("sel", x.checked); });
+          markAnswered(i, true); updateProgress();
+        });
+      });
+    } else {
+      var ta = document.getElementById("essay" + i);
+      ta.addEventListener("input", function(){
+        markAnswered(i, ta.value.trim().length > 0); updateProgress();
+      });
+    }
+  });
+  updateProgress();
+}
+function markAnswered(i, done){
+  document.getElementById("q" + i).classList.toggle("answered", done);
+}
+function collectAnswers(){
+  return QUESTIONS.map(function(q, i){
+    if(q.type === "mcq"){
+      var sel = document.querySelector('input[name="q' + i + '"]:checked');
+      return sel ? parseInt(sel.value, 10) : null;
+    }
+    return document.getElementById("essay" + i).value.trim();
+  });
+}
+function answeredCount(){
+  return collectAnswers().filter(function(a){ return a !== null && a !== ""; }).length;
+}
+function updateProgress(){
+  var n = answeredCount();
+  document.getElementById("progressText").textContent = "أجبت عن " + n + " من 25";
+  document.getElementById("progressFill").style.width = (n / 25 * 100) + "%";
+  document.getElementById("submitNote").textContent = n === 25
+    ? "أحسنت، أجبت عن الأسئلة كلها. راجع إجاباتك ثم سلّم."
+    : "بقي " + (25 - n) + " سؤالًا بلا إجابة. راجع إجاباتك جيدًا قبل التسليم.";
+}
+
+/* ================= التصحيح وعرض النتيجة ================= */
+function fmt(n){ return (n % 1 === 0) ? String(n) : n.toFixed(1).replace(".5", ".5"); }
+function gradeAndShow(){
+  var answers = collectAnswers();
+  var total = 0, mcqTotal = 0, essayTotal = 0, review = "";
+
+  QUESTIONS.forEach(function(q, i){
+    var a = answers[i], pts = 0, cls, badge, lines = "";
+    if(q.type === "mcq"){
+      pts = (a === q.ans) ? 1 : 0;
+      mcqTotal += pts;
+      cls = pts === 1 ? "good" : "bad";
+      badge = pts === 1 ? "إجابة صحيحة" : "إجابة خاطئة";
+      lines += '<div class="r-line"><span class="lbl">إجابتك: </span>' +
+        (a === null ? '<span class="r-empty">لم تُجب عن هذا السؤال</span>'
+                    : '<span class="' + (pts === 1 ? "mine-good" : "mine-bad") + '">' + LETTERS[a] + " — " + esc(q.opts[a]) + "</span>") + "</div>";
+      if(pts !== 1){
+        lines += '<div class="r-line"><span class="lbl">الإجابة الصحيحة: </span><span class="model">' +
+                 LETTERS[q.ans] + " — " + esc(q.opts[q.ans]) + "</span></div>";
+      }
+    } else {
+      pts = gradeEssay(q, a);
+      essayTotal += pts;
+      cls = pts === 1 ? "good" : (pts === 0.5 ? "part" : "bad");
+      badge = pts === 1 ? "إجابة مقبولة" : (pts === 0.5 ? "إجابة قريبة جزئيًا" : "إجابة غير كافية");
+      lines += '<div class="r-line"><span class="lbl">إجابتك: </span>' +
+        (a ? '<span class="' + (pts === 0 ? "mine-bad" : "mine-good") + '">' + esc(a) + "</span>"
+           : '<span class="r-empty">لم تُجب عن هذا السؤال</span>') + "</div>";
+      lines += '<div class="r-line"><span class="lbl">الإجابة النموذجية: </span><span class="model">' + esc(q.model) + "</span></div>";
+    }
+    total += pts;
+    review += '<div class="r-q ' + cls + '"><div class="r-top">' +
+      '<span class="r-badge">' + badge + "</span>" +
+      '<div class="r-qtext">' + (i+1) + ". " + esc(q.q) + "</div>" +
+      '<span class="r-pts">' + fmt(pts) + " / 1</span></div>" + lines + "</div>";
+  });
+
+  var pct = Math.round(total / 25 * 100);
+  var verdict;
+  if(pct >= 90) verdict = "ممتاز يا بطل، أداء يليق بالأوائل. حافظ على مستواك وراجع التصحيح لتثبيت المعلومة.";
+  else if(pct >= 75) verdict = "جيد جدًا، أنت قريب من القمة. راجع الأسئلة التي نقصت فيها درجتك وستصل إلى الدرجة النهائية.";
+  else if(pct >= 60) verdict = "جيد، أساسك موجود. ركّز على مواضع الخطأ في التصحيح أسفل، ثم أعد المحاولة.";
+  else if(pct >= 50) verdict = "نجحت، لكن مستواك يحتاج إلى تقوية. اقرأ الإجابات النموذجية جيدًا وحاول مرة أخرى.";
+  else verdict = "لا تستسلم يا مولانا، كل بطل يبدأ بخطوة. راجع التصحيح سؤالًا سؤالًا، ثم أعد المحاولة وستتحسن درجتك.";
+
+  var mins = Math.max(0, Math.round((Date.now() - startTime) / 1000));
+  var elapsedTxt = mins < 60 ? mins + " ثانية" : Math.floor(mins/60) + " دقيقة" + (mins % 60 ? " و" + (mins % 60) + " ثانية" : "");
+
+  document.getElementById("resultTitle").textContent = "نتيجة " + studentName;
+  document.getElementById("scoreNum").textContent = fmt(total);
+  document.getElementById("scorePct").textContent = pct + "٪";
+  document.getElementById("verdict").textContent = verdict;
+  document.getElementById("mcqScore").textContent = fmt(mcqTotal);
+  document.getElementById("essayScore").textContent = fmt(essayTotal);
+  document.getElementById("elapsed").textContent = elapsedTxt;
+  document.getElementById("reviewBody").innerHTML = review;
+  document.getElementById("copyNote").textContent = "";
+  document.getElementById("ringWrap").setAttribute("aria-label",
+    "الدرجة " + fmt(total) + " من 25، أي " + pct + " بالمئة");
+
+  lastResultText = "نتيجة اختبار اللغة العربية — أولى إعدادي عام (الترم الأول)\n" +
+    "الطالب: " + studentName + "\n" +
+    "الدرجة: " + fmt(total) + " من 25 (" + pct + "٪)\n" +
+    "الاختياري: " + fmt(mcqTotal) + " من 18 — المقالي: " + fmt(essayTotal) + " من 7";
+  document.getElementById("waBtn").href =
+    "https://wa.me/201098760731?text=" + encodeURIComponent(lastResultText);
+
+  document.getElementById("examScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  var C = 2 * Math.PI * 78, ring = document.getElementById("ringFg");
+  ring.style.strokeDasharray = C;
+  ring.style.strokeDashoffset = C;
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      ring.style.strokeDashoffset = C * (1 - total / 25);
+    });
+  });
+}
+
+/* ================= أحداث الواجهة ================= */
+document.getElementById("startBtn").addEventListener("click", function(){
+  var name = document.getElementById("studentName").value.trim();
+  if(name.length < 3){
+    document.getElementById("nameErr").style.display = "block";
+    document.getElementById("studentName").focus();
+    return;
+  }
+  document.getElementById("nameErr").style.display = "none";
+  studentName = name;
+  startTime = Date.now();
+  document.getElementById("progressStudent").textContent = "الطالب: " + name;
+  buildExam();
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("examScreen").classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+document.getElementById("studentName").addEventListener("keydown", function(e){
+  if(e.key === "Enter") document.getElementById("startBtn").click();
+});
+
+var modalBg = document.getElementById("modalBg");
+document.getElementById("submitBtn").addEventListener("click", function(){
+  var left = 25 - answeredCount();
+  if(left > 0){
+    document.getElementById("modalText").textContent =
+      "بقي " + left + " سؤالًا بلا إجابة، وستُحسب درجته صفرًا عند التسليم. هل تكمل الحل أم تسلّم الآن؟";
+    modalBg.classList.add("open");
+  } else {
+    gradeAndShow();
+  }
+});
+document.getElementById("modalBack").addEventListener("click", function(){
+  modalBg.classList.remove("open");
+  var answers = collectAnswers();
+  for(var i=0;i<answers.length;i++){
+    if(answers[i] === null || answers[i] === ""){
+      document.getElementById("q" + i).scrollIntoView({ behavior:"smooth", block:"center" });
+      break;
+    }
+  }
+});
+document.getElementById("modalSubmit").addEventListener("click", function(){
+  modalBg.classList.remove("open");
+  gradeAndShow();
+});
+modalBg.addEventListener("click", function(e){
+  if(e.target === modalBg) modalBg.classList.remove("open");
+});
+
+document.getElementById("retryBtn").addEventListener("click", function(){
+  startTime = Date.now();
+  buildExam();
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("examScreen").classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+document.getElementById("copyBtn").addEventListener("click", function(){
+  var note = document.getElementById("copyNote");
+  function done(){ note.textContent = "تم نسخ النتيجة، الصقها في أي مكان تريد."; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(lastResultText).then(done, function(){
+      note.textContent = lastResultText;
+    });
+  } else {
+    note.textContent = lastResultText;
+  }
+});
+</script>
+</body>
+</html>
