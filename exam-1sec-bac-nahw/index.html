@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>امتحان النحو — أولى ثانوي بكالوريا عام | الأزهري</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tajawal,system-ui,sans-serif;background:linear-gradient(180deg,#ecfdf5,#f0f9ff 55%,#fffbeb);color:#12312b;line-height:1.8}
+.wrap{max-width:860px;margin:auto;padding:16px 14px 60px}
+.hero{background:linear-gradient(135deg,#047857,#0d9488 50%,#0284c7);color:#fff;border-radius:26px;padding:28px 24px;box-shadow:0 16px 38px rgba(4,120,87,.25)}
+.brand{font-family:Cairo;font-weight:900;font-size:22px}.brand small{display:block;font-family:Tajawal;font-weight:500;font-size:15px;opacity:.95}
+h1{font-family:Cairo;font-size:clamp(27px,6vw,40px);margin:14px 0 4px;line-height:1.35}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:4px 14px;border-radius:999px;font-weight:700}
+.card{background:#fff;border:2px solid #d7ece6;border-radius:20px;padding:18px;margin-top:16px;box-shadow:0 6px 20px rgba(4,120,87,.07)}
+.q{font-size:18px;font-weight:700}.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#059669;color:#fff;font-family:Cairo;font-weight:900;margin-inline-end:8px;vertical-align:middle}
+.opt{display:block;width:100%;text-align:right;font:inherit;font-size:17px;background:#f8fffc;border:2px solid #d7ece6;border-radius:14px;padding:10px 14px;margin-top:10px;cursor:pointer}
+.opt:hover{border-color:#14b8a6}.opt.sel{background:#ccfbf1;border-color:#0d9488;font-weight:800}
+.opt.good{background:#d1fae5;border-color:#059669}.opt.bad{background:#fee2e2;border-color:#dc2626}
+textarea{width:100%;font:inherit;font-size:17px;border:2px solid #d7ece6;border-radius:14px;padding:12px;min-height:64px;background:#f8fffc}
+.fb{display:none;margin-top:12px;border-radius:14px;padding:10px 14px;font-weight:700}
+.fb.ok{display:block;background:#d1fae5;color:#065f46}.fb.no{display:block;background:#fee2e2;color:#991b1b}
+button.submit{display:block;width:100%;margin-top:22px;font-family:Cairo;font-weight:900;font-size:21px;color:#fff;background:linear-gradient(135deg,#f59e0b,#ea580c);border:0;border-radius:18px;padding:16px;cursor:pointer;box-shadow:0 10px 24px rgba(234,88,12,.3)}
+#result{display:none;text-align:center}.score{font-family:Cairo;font-size:52px;font-weight:900;color:#047857}
+h2{font-family:Cairo;color:#047857;margin:26px 4px 0}
+.note{background:#fffbeb;border:2px dashed #f59e0b;border-radius:16px;padding:12px 16px;margin-top:16px;font-weight:700}
+</style></head><body><div class="wrap">
+<header class="hero"><div class="brand">الأزهري<small>الأستاذ عطية خالد أبو العينين</small></div>
+<h1>امتحان النحو — أولى ثانوي بكالوريا عام</h1>
+<p>كان وأخواتها، وكاد وأخواتها، وإعمال اسم الفاعل، وصيغ المبالغة، واسم المفعول. ركّز يا مولانا، دي بتيجي في الامتحان!</p>
+<div class="chips"><span class="chip">22 سؤال اختيار من متعدد</span><span class="chip">8 أسئلة مقالية</span><span class="chip">المجموع 30 درجة</span></div></header>
+<div class="note">في الأسئلة المقالية اكتب إجابتك بصياغتك، التصحيح مرن وبيقبل الإجابة القريبة في المعنى، مش لازم الصياغة النموذجية حرفيًا.</div>
+<h2>أولًا: الاختيار من متعدد</h2><div id="mcq"></div>
+<h2>ثانيًا: الأسئلة المقالية</h2><div id="essay"></div>
+<button class="submit" id="submit">تسليم الامتحان وعرض النتيجة</button>
+<section class="card" id="result"></section>
+</div>
+<script>
+const MCQ=[
+["قال الشاعر: «فليس إلى حسن الثناء سبيلُ». ما إعراب «سبيلُ»؟",["خبر ليس منصوب","اسم ليس مؤخر مرفوع","مبتدأ مرفوع","فاعل مرفوع"],1],
+["«كان أبناؤنا عطاؤهم فيّاضٌ». نوع خبر «كان» في الجملة:",["مفرد","جملة فعلية","جملة اسمية","شبه جملة"],2],
+["«سيظل أخوك أخاك الذي تجده وقت الشدة». علامة نصب خبر «ظل» في «أخاك»:",["الفتحة","الألف","الكسرة","الياء"],1],
+["«لله وحده تصير الأمور». الفعل «تصير» في الجملة:",["ناقص وخبره الأمور","تام و«الأمور» فاعله","ناقص واسمه ضمير مستتر","تام و«الأمور» مفعول به"],1],
+["«أمسى لزامًا عليها إعدادُ أبنائها لهذا التحول». اسم «أمسى» هو:",["لزامًا","عليها","إعدادُ","ضمير مستتر"],2],
+["«كاد الرجلُ لزميله في العمل». ما إعراب «الرجلُ»؟",["اسم كاد مرفوع","فاعل مرفوع","خبر كاد مرفوع","مبتدأ مرفوع"],1],
+["«أخذ المعلمُ يشرح الدرس». الفعل «أخذ» هنا من أفعال:",["المقاربة","الرجاء","الشروع","الناسخة كان وأخواتها"],2],
+["«عسى الأمُّ تربي أبناءها على القيم النبيلة». حكم اقتران خبر «عسى» بـ«أن»:",["واجب الاقتران","يكثر الاقتران ويجوز عدمه","يمتنع الاقتران","يقل الاقتران"],1],
+["«كاد المريبُ أن يقول خذوني». حكم اقتران خبر «كاد» بـ«أن»:",["واجب","يمتنع","يقل الاقتران والأكثر عدمه","يكثر الاقتران"],2],
+["«طفق النبيلُ يصل رحمه». المحل الإعرابي لجملة «يصل»:",["في محل رفع خبر طفق","في محل نصب خبر طفق","في محل رفع فاعل","لا محل لها من الإعراب"],1],
+["«مصرُ مرتفعٌ شأنُها بين الأمم». ما إعراب «شأنُها»؟",["مبتدأ مرفوع","فاعل لاسم الفاعل «مرتفع» مرفوع","خبر مرفوع","نائب فاعل مرفوع"],1],
+["«الواصلون أرحامَهم مباركون». سبب إعمال اسم الفاعل «الواصلون»:",["اعتمد على نفي","اعتمد على استفهام","معرّف بـ«أل» فيعمل بلا شرط","وقع حالًا"],2],
+["«أواهبٌ النيلُ مصرَ الخيرَ والنماء؟» كلمة «مصرَ» تعرب:",["فاعلًا","مفعولًا به أول","مفعولًا به ثانيًا","بدلًا منصوبًا"],1],
+["«أعجبتني أمٌّ راعيةٌ أبناءَها». سبب إعمال اسم الفاعل «راعية»:",["معرّفة بـ«أل»","منوّنة واقعة نعتًا معتمدة على موصوف","مسبوقة بنفي","مضافة إلى معمولها"],1],
+["«المرأة المصرية ساميةُ الخلقِ». ما إعراب «الخلقِ»؟",["مفعول به منصوب","فاعل مرفوع","مضاف إليه مجرور","نعت مجرور"],2],
+["قال الشاعر: «حامي الحقيقة محمود الخليقة، مهدي الطريقة نفّاعٌ وضرّارٌ». وزن صيغة المبالغة «نفّاع»:",["فعول","فعّال","مفعال","فعيل"],1],
+["قال تعالى: «إن الله لا يحب من كان مختالًا فخورًا». وزن صيغة المبالغة «فخورًا»:",["فعّال","فعيل","فعول","فَعِل"],2],
+["قال الشاعر: «فما كان وقّافًا ولا طائش اليد». سبب إعمال صيغة المبالغة «وقّافًا»:",["معرّفة بـ«أل»","مسبوقة بنفي ومنوّنة واقعة خبرًا لكان","مضافة إلى معمولها","دلّت على الماضي فقط"],1],
+["قال تعالى: «سمّاعون للكذب أكّالون للسحت». وزن «سمّاعون» و«أكّالون»:",["فاعلون","فعّالون","مفعالون","فعولون"],1],
+["«الشريفُ مصونٌ عرضُه». ما إعراب «عرضُه»؟",["فاعل مرفوع","مبتدأ مرفوع","نائب فاعل لاسم المفعول مرفوع","خبر مرفوع"],2],
+["«ما مضيِّعٌ حقٌّ وراءه مطالب». سبب إعمال اسم المفعول «مضيِّع»:",["معرّف بـ«أل»","اعتمد على نفي ودلّ على الحال أو الاستقبال","وقع مضافًا","دلّ على الماضي"],1],
+["«مصرُ ممنوحةٌ حبُّ بنيها». ما إعراب «حبُّ»؟",["مفعول به منصوب","نائب فاعل لاسم المفعول «ممنوحة» مرفوع","بدل مرفوع","مضاف إليه"],1]
+];
+const ESSAY=[
+["ضع «أصبح» مكان «إنّ» في الجملة الآتية وغيّر ما يلزم: «إنّ أبناءنا عطاؤهم فيّاضٌ».","أصبح أبناؤنا عطاؤهم فيّاضٌ",[["اصبح","ابناونا","عطاوهم","فياض"]]],
+["عبّر عن مضمون الجملة الآتية مستخدمًا فعلًا من أفعال المقاربة: «تأهّب الأبطال لملاقاة العدو ولما تبدأ المواجهة».","كاد الأبطال يلاقون العدو (أو: أوشك الأبطال أن يلاقوا العدو)",[["كاد","الابطال","يلاقون"],["اوشك","الابطال","يلاقوا"],["كاد","الابطال","العدو"]]],
+["بيّن المحل الإعرابي للمصدر المؤول في قوله تعالى: «وعسى أن تكرهوا شيئًا وهو خير لكم».","«أن تكرهوا» مصدر مؤول في محل رفع فاعل لـ«عسى» التامة",[["فاعل","عسى"],["مصدر","موول","فاعل"]]],
+["علّل إعمال اسم الفاعل في: «الواصلون أرحامَهم مباركون».","لأنه معرّف بـ«أل» فيعمل عمل فعله بلا شرط",[["معرف","ال"],["ال","بلا","شرط"],["معرف","بال"]]],
+["صُغ اسم مفعول من الفعل «استعاد».","مستعاد",[["مستعاد"]]],
+["هات الفعل الماضي المبني للمجهول من اسم المفعول في: «الشريف مصونٌ عرضه».","صِينَ (من الفعل صانَ)",[["صين"],["صان"]]],
+["ميّز صيغة المبالغة واذكر وزنها في قوله تعالى: «إنه ليئوسٌ كفورٌ».","«يئوس» و«كفور» صيغتا مبالغة على وزن فعول",[["فعول"],["يئوس","كفور"],["يوس","كفور"]]],
+["أعرب ما تحته خط: «مصرُ مرتفعٌ شأنُها بين الأمم» (شأنُها).","فاعل لاسم الفاعل «مرتفع» مرفوع وعلامة رفعه الضمة",[["فاعل"],["فاعل","مرتفع"]]]
+];
+const letters=["أ","ب","ج","د"];let chosen=new Array(MCQ.length).fill(-1);
+const mcqEl=document.getElementById('mcq'),essEl=document.getElementById('essay');
+MCQ.forEach((q,i)=>{const d=document.createElement('div');d.className='card';
+d.innerHTML=`<div class="q"><span class="num">${i+1}</span>${q[0]}</div>`;
+q[1].forEach((o,j)=>{const b=document.createElement('button');b.className='opt';b.textContent=letters[j]+" - "+o;
+b.onclick=()=>{chosen[i]=j;d.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')};d.appendChild(b)});
+const f=document.createElement('div');f.className='fb';f.id='fb'+i;d.appendChild(f);mcqEl.appendChild(d)});
+ESSAY.forEach((q,i)=>{const d=document.createElement('div');d.className='card';
+d.innerHTML=`<div class="q"><span class="num">${i+23}</span>${q[0]}</div><textarea id="es${i}" placeholder="اكتب إجابتك هنا بصياغتك..."></textarea><div class="fb" id="efb${i}"></div>`;
+essEl.appendChild(d)});
+function norm(s){return (s||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[إأآا]/g,'ا').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^\u0621-\u064A0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=[...Array(n+1).keys()];
+for(let i=1;i<=m;i++){let c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function accept(ans,model,groups){const a=norm(ans);if(!a)return false;
+const words=a.split(' ');
+for(const g of groups){if(g.every(k=>words.some(w=>w.includes(k)||k.includes(w)&&w.length>2)))return true}
+const sim=1-lev(a,norm(model))/Math.max(a.length,norm(model).length);return sim>=0.6}
+document.getElementById('submit').onclick=()=>{
+let score=0;
+MCQ.forEach((q,i)=>{const ok=chosen[i]===q[2];if(ok)score++;
+const card=mcqEl.children[i];card.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;
+if(j===q[2])b.classList.add('good');else if(j===chosen[i])b.classList.add('bad')});
+const f=document.getElementById('fb'+i);f.className='fb '+(ok?'ok':'no');
+f.textContent=ok?'إجابة صحيحة، أحسنت يا بطل!':'الإجابة الصحيحة: '+letters[q[2]]+' - '+q[1][q[2]]});
+ESSAY.forEach((q,i)=>{const v=document.getElementById('es'+i).value;const ok=accept(v,q[1],q[2]);if(ok)score++;
+const f=document.getElementById('efb'+i);f.className='fb '+(ok?'ok':'no');
+f.textContent=(ok?'إجابة مقبولة، أحسنت! ':'راجع الإجابة النموذجية: ')+'الإجابة النموذجية: '+q[1]});
+const pct=Math.round(score/30*100);
+const msg=pct>=90?'ممتاز يا مولانا، إنت جاهز!':pct>=75?'جيد جدًا، قربت من القمة!':pct>=50?'جيد، راجع الغلطات وهتفرق معاك جدًا.':'لا بأس يا بطل، راجع الدروس وحاول تاني، إنت قدها!';
+const r=document.getElementById('result');r.style.display='block';
+r.innerHTML=`<div class="score">${score} / 30</div><div style="font-size:20px;font-weight:800">النسبة: ${pct}٪</div><p>${msg}</p><p>راجع تصحيح كل سؤال فوق، والإجابات النموذجية ظاهرة تحت كل سؤال مقالي.</p>`;
+r.scrollIntoView({behavior:'smooth'})};
+</script></body></html>
