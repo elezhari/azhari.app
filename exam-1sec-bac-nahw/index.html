@@ -21,6 +21,7 @@ textarea{width:100%;font:inherit;font-size:17px;border:2px solid #d7ece6;border-
 button.submit{display:block;width:100%;margin-top:22px;font-family:Cairo;font-weight:900;font-size:21px;color:#fff;background:linear-gradient(135deg,#f59e0b,#ea580c);border:0;border-radius:18px;padding:16px;cursor:pointer;box-shadow:0 10px 24px rgba(234,88,12,.3)}
 #result{display:none;text-align:center}.score{font-family:Cairo;font-size:52px;font-weight:900;color:#047857}
 h2{font-family:Cairo;color:#047857;margin:26px 4px 0}
+.support{background:linear-gradient(135deg,#fef3c7,#d1fae5);border:2px dashed #f59e0b;border-radius:16px;padding:14px 18px;margin-top:16px;font-weight:800;font-size:18px;text-align:center;color:#065f46}
 .note{background:#fffbeb;border:2px dashed #f59e0b;border-radius:16px;padding:12px 16px;margin-top:16px;font-weight:700}
 </style></head><body><div class="wrap">
 <header class="hero"><div class="brand">الأزهري<small>الأستاذ عطية خالد أبو العينين</small></div>
@@ -68,16 +69,17 @@ const ESSAY=[
 ["ميّز صيغة المبالغة واذكر وزنها في قوله تعالى: «إنه ليئوسٌ كفورٌ».","«يئوس» و«كفور» صيغتا مبالغة على وزن فعول",[["فعول"],["يئوس","كفور"],["يوس","كفور"]]],
 ["أعرب ما تحته خط: «مصرُ مرتفعٌ شأنُها بين الأمم» (شأنُها).","فاعل لاسم الفاعل «مرتفع» مرفوع وعلامة رفعه الضمة",[["فاعل"],["فاعل","مرتفع"]]]
 ];
+const SUPPORT=["برافو يا بطل، خلصت أول خمسة! كمّل بنفس التركيز، إنت ماشي صح.","جميل جدًا يا مولانا، عشر أسئلة عدّوا! خد نفس وكمّل، اللي جاي أسهل بإذن الله.","إنت قدها يا بطل، وصلت لنص الامتحان! ركّز في كل سؤال لوحده ومتستعجلش.","أحسنت، عشرين سؤال خلصوا! فاضل القليل، كمّل بهدوء وثقة.","قربت تخلص يا بطل، فاضل خمسة بس! راجع إجاباتك على مهلك قبل التسليم.","آخر خطوة يا مولانا، إنت عملت مجهود جميل! سلّم وانت مطمئن، وبالتوفيق دايمًا."];
 const letters=["أ","ب","ج","د"];let chosen=new Array(MCQ.length).fill(-1);
 const mcqEl=document.getElementById('mcq'),essEl=document.getElementById('essay');
 MCQ.forEach((q,i)=>{const d=document.createElement('div');d.className='card';
 d.innerHTML=`<div class="q"><span class="num">${i+1}</span>${q[0]}</div>`;
 q[1].forEach((o,j)=>{const b=document.createElement('button');b.className='opt';b.textContent=letters[j]+" - "+o;
 b.onclick=()=>{chosen[i]=j;d.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')};d.appendChild(b)});
-const f=document.createElement('div');f.className='fb';f.id='fb'+i;d.appendChild(f);mcqEl.appendChild(d)});
+const f=document.createElement('div');f.className='fb';f.id='fb'+i;d.appendChild(f);mcqEl.appendChild(d);if((i+1)%5===0){const s=document.createElement('div');s.className='support';s.textContent=SUPPORT[(i+1)/5-1];mcqEl.appendChild(s)}});
 ESSAY.forEach((q,i)=>{const d=document.createElement('div');d.className='card';
 d.innerHTML=`<div class="q"><span class="num">${i+23}</span>${q[0]}</div><textarea id="es${i}" placeholder="اكتب إجابتك هنا بصياغتك..."></textarea><div class="fb" id="efb${i}"></div>`;
-essEl.appendChild(d)});
+essEl.appendChild(d);if((i+23)%5===0){const s=document.createElement('div');s.className='support';s.textContent=SUPPORT[4+((i+23)/5-5)];essEl.appendChild(s)}});
 function norm(s){return (s||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[إأآا]/g,'ا').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^\u0621-\u064A0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
 function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=[...Array(n+1).keys()];
 for(let i=1;i<=m;i++){let c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
