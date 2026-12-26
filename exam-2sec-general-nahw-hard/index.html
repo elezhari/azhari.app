@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>امتحان النحو الصعب — ثانية ثانوي عام نظام قديم | الأزهري</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tajawal,system-ui,sans-serif;background:linear-gradient(180deg,#ecfdf5,#f0f9ff 55%,#fffbeb);color:#12312b;line-height:1.8}
+.wrap{max-width:860px;margin:auto;padding:16px 14px 60px}
+.hero{background:linear-gradient(135deg,#047857,#0d9488 50%,#0284c7);color:#fff;border-radius:26px;padding:28px 24px;box-shadow:0 16px 38px rgba(4,120,87,.25)}
+.brand{font-family:Cairo;font-weight:900;font-size:22px}.brand small{display:block;font-family:Tajawal;font-weight:500;font-size:15px;opacity:.95}
+h1{font-family:Cairo;font-size:clamp(26px,6vw,38px);margin:14px 0 4px;line-height:1.35}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:4px 14px;border-radius:999px;font-weight:700}
+.card{background:#fff;border:2px solid #d7ece6;border-radius:20px;padding:18px;margin-top:16px;box-shadow:0 6px 20px rgba(4,120,87,.07)}
+.q{font-size:18px;font-weight:700}.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#059669;color:#fff;font-family:Cairo;font-weight:900;margin-inline-end:8px;vertical-align:middle}
+.opt{display:block;width:100%;text-align:right;font:inherit;font-size:17px;background:#f8fffc;border:2px solid #d7ece6;border-radius:14px;padding:10px 14px;margin-top:10px;cursor:pointer}
+.opt:hover{border-color:#14b8a6}.opt.sel{background:#ccfbf1;border-color:#0d9488;font-weight:800}
+.opt.good{background:#d1fae5;border-color:#059669}.opt.bad{background:#fee2e2;border-color:#dc2626}
+textarea,input[type=text]{width:100%;font:inherit;font-size:17px;border:2px solid #d7ece6;border-radius:14px;padding:12px;background:#f8fffc}
+textarea{min-height:64px}
+.fb{display:none;margin-top:12px;border-radius:14px;padding:10px 14px;font-weight:700}
+.fb.ok{display:block;background:#d1fae5;color:#065f46}.fb.no{display:block;background:#fee2e2;color:#991b1b}
+button.submit{display:block;width:100%;margin-top:22px;font-family:Cairo;font-weight:900;font-size:21px;color:#fff;background:linear-gradient(135deg,#f59e0b,#ea580c);border:0;border-radius:18px;padding:16px;cursor:pointer;box-shadow:0 10px 24px rgba(234,88,12,.3)}
+button.wa{display:block;width:100%;margin-top:16px;font-family:Cairo;font-weight:900;font-size:20px;color:#fff;background:linear-gradient(135deg,#22c55e,#15803d);border:0;border-radius:18px;padding:16px;cursor:pointer;box-shadow:0 10px 24px rgba(21,128,61,.3);text-decoration:none;text-align:center}
+#result{display:none;text-align:center}.score{font-family:Cairo;font-size:52px;font-weight:900;color:#047857}
+h2{font-family:Cairo;color:#047857;margin:26px 4px 0}
+.support{background:linear-gradient(135deg,#fef3c7,#d1fae5);border:2px dashed #f59e0b;border-radius:16px;padding:14px 18px;margin-top:16px;font-weight:800;font-size:18px;text-align:center;color:#065f46}
+.note{background:#fffbeb;border:2px dashed #f59e0b;border-radius:16px;padding:12px 16px;margin-top:16px;font-weight:700}
+.err{color:#b91c1c;font-weight:800;display:none;margin-top:8px}
+</style></head><body><div class="wrap">
+<header class="hero"><div class="brand">الأزهري<small>الأستاذ عطية خالد أبو العينين</small></div>
+<h1>امتحان النحو الصعب — ثانية ثانوي عام (نظام قديم)</h1>
+<p>إعراب الفعل المضارع، وتوكيد الفعل بالنون، والمصادر. امتحان تقيل يا مولانا، ركّز في كل كلمة!</p>
+<div class="chips"><span class="chip">22 سؤال اختيار من متعدد</span><span class="chip">8 أسئلة مقالية</span><span class="chip">المجموع 30 درجة</span></div></header>
+<div class="card"><div class="q">اكتب اسمك الكامل قبل ما تبدأ يا بطل:</div>
+<input type="text" id="studentName" placeholder="اسم الطالب..." autocomplete="name">
+<div class="err" id="nameErr">لازم تكتب اسمك الأول عشان نتيجتك توصل للمستر باسمك.</div></div>
+<div class="note">في الأسئلة المقالية اكتب إجابتك بصياغتك براحتك: التصحيح مرن جدًا، بيقبل تبديل كلمة مكان كلمة وتغيير ترتيب الكلمات والصياغة القريبة في المعنى، مش لازم الإجابة النموذجية حرفيًا.</div>
+<h2>أولًا: الاختيار من متعدد</h2><div id="mcq"></div>
+<h2>ثانيًا: الأسئلة المقالية</h2><div id="essay"></div>
+<button class="submit" id="submit">تسليم الامتحان وعرض النتيجة</button>
+<section class="card" id="result"></section>
+</div>
+<script>
+const MCQ=[
+["«ما كان الصادقُ ليخدعَ الناسَ». المحل الإعرابي للمصدر المؤول من «أن» المضمرة والفعل «يخدع»:",
+["لا محل له من الإعراب","في محل نصب خبر كان","في محل جر بحرف جر","في محل رفع اسم كان"],1],
+["«لا تتوانَ عن واجبك فتندمَ». سبب نصب الفعل «تندم»:",
+["وقع بعد فاء السببية المسبوقة بنهي","وقع جوابًا للطلب فجُزم","مسبوق بلام التعليل","معطوف على فعل مجزوم"],0],
+["«ليت لي مالًا وفيرًا وأتصدقَ به على الفقراء». سبب نصب الفعل «أتصدق»:",
+["وقع بعد واو المعية المسبوقة بتمنٍّ","وقع بعد واو العطف","مسبوق بأن مضمرة جوازًا بعد ليت","جواب شرط مقترن بالفاء"],0],
+["«سأظل أذاكر حتى أتقنَ الدرسَ». إعراب «حتى» في الجملة:",
+["حرف نصب ينصب بنفسه","حرف عطف","حرف ابتداء","حرف جر، والفعل بعدها منصوب بأن مضمرة وجوبًا"],3],
+["«لأستسهلنَّ الصعبَ أو أدركَ المنى». معنى «أو» في الجملة وسبب نصب «أدرك»:",
+["بمعنى إلا أن، والفعل منصوب بأن مضمرة وجوبًا","بمعنى إلى أن، والفعل منصوب بأن مضمرة وجوبًا","حرف عطف للتخيير، والفعل معطوف على مجزوم","بمعنى الواو، والفعل منصوب بأن مضمرة جوازًا"],1],
+["«اجتهدْ تنلْ ما تتمنى». علامة جزم الفعل «تنل»:",
+["حذف حرف العلة","حذف النون","السكون، وحُذفت الألف من وسطه لالتقاء الساكنين","الفتحة الظاهرة"],2],
+["«مهما تبذلْ من جهدٍ تجدْ ثمرتَه». ما إعراب «مهما»؟",
+["اسم شرط جازم مبني على السكون في محل رفع مبتدأ","حرف شرط جازم لا محل له من الإعراب","اسم استفهام في محل نصب مفعول به","ظرف زمان في محل نصب"],0],
+["«من يذاكرْ بجدٍّ فسوف ينجح». سبب اقتران جواب الشرط بالفاء:",
+["لأنه جملة اسمية","لأنه فعل جامد","لأنه مسبوق بسوف","لأنه طلب"],2],
+["«إن تُخلصْ في عملك فأنت محبوبٌ». سبب اقتران جواب الشرط بالفاء:",
+["لأنه مسبوق بقد","لأنه جملة اسمية","لأنه منفي بما","لأنه مسبوق بلن"],1],
+["«لا يهملُ المجتهدُ واجبَه أبدًا». إعراب «يهمل» و«لا»:",
+["مجزوم بالسكون، ولا ناهية","منصوب بالفتحة، ولا نافية للجنس","مرفوع بالضمة، ولا نافية لا عمل لها","مبني على السكون، ولا ناهية"],2],
+["«لما يصلِ القطارُ بعدُ». ما يفيده حرف الجزم «لما» هنا:",
+["نفي وقوع الفعل في الماضي مع توقع حدوثه","نفي وقوع الفعل نفيًا قاطعًا لا توقع فيه","النهي عن الفعل","الشرط الجازم لفعلين"],0],
+["«جئت إلى المدرسة لأتعلمَ». المحل الإعرابي للمصدر المؤول من «أن» المضمرة والفعل «أتعلم»:",
+["في محل نصب مفعول به","في محل رفع فاعل","لا محل له من الإعراب","في محل جر بحرف جر (لام التعليل)"],3],
+["«علمت أنْ سيعودُ الغائبُ قريبًا». إعراب «سيعود»:",
+["منصوب بأن الناصبة وعلامة نصبه الفتحة","مرفوع بالضمة، وأنْ مخففة من الثقيلة لا تنصب","مجزوم بالسكون","مبني على الفتح"],1],
+["قال الطالب: «سأزورك غدًا»، فقلت له: «إذن أكرمَك». سبب نصب الفعل «أكرم»:",
+["مسبوق بلام التعليل","جواب شرط جازم","وقع بعد إذن مستوفية شروط النصب: في صدر الكلام، دالة على الاستقبال، متصلة بالفعل","مسبوق بفاء السببية"],2],
+["«والله لأصبرنَّ على الشدائد». حكم توكيد الفعل «أصبر» بالنون:",
+["واجب؛ لأنه جواب قسم مثبت متصل بلام القسم دال على الاستقبال","جائز؛ لأنه مسبوق بطلب","ممتنع؛ لأنه منفي","جائز؛ لأنه فعل أمر"],0],
+["«تالله لقد آثركَ اللهُ علينا». حكم توكيد الفعل «آثر» بالنون:",
+["واجب؛ لأنه جواب قسم","جائز؛ لأنه مسبوق بتحضيض","ممتنع؛ لأنه فعل ماضٍ لا يؤكد بالنون","واجب؛ لأنه متصل بلام القسم"],2],
+["«لا تتكاسلنَّ عن أداء واجبك». حكم توكيد الفعل «تتكاسل» بالنون:",
+["واجب؛ لأنه جواب قسم","جائز؛ لأنه مسبوق بنهي وهو من الطلب","ممتنع؛ لأنه منفي","واجب؛ لأنه متصل بلام القسم"],1],
+["«لأجتهدنَّ في دروسي». إعراب الفعل «أجتهد»:",
+["فعل مضارع مرفوع بالضمة المقدرة","فعل مضارع منصوب بالفتحة","فعل مضارع مجزوم بالسكون","فعل مضارع مبني على الفتح لاتصاله بنون التوكيد مباشرة"],3],
+["في أي جملة جاءت الكلمة التي تحتها خط مصدرًا ميميًّا؟ (الكلمات المقصودة بين قوسين)",
+["(مطلبُ) العلمِ شريفٌ","هذا (موعدُ) اللقاءِ","جلست (مجلسَ) القاضي","(مسجدُ) الحيِّ كبيرٌ"],0],
+["أي كلمة مما يأتي مصدر صناعي؟",
+["الكتابة","المسؤولية","الانطلاق","القراءة"],1],
+["«يعجبني أن تجتهدَ في دروسك». المحل الإعرابي للمصدر المؤول «أن تجتهد»:",
+["في محل نصب مفعول به","في محل جر مضاف إليه","لا محل له من الإعراب","في محل رفع فاعل"],3],
+["«أعجبني ما فعلتَ من خيرٍ». نوع «ما» والمحل الإعرابي للمصدر المؤول منها ومن الفعل:",
+["ما موصولة، والمصدر المؤول في محل نصب مفعول به","ما مصدرية، والمصدر المؤول في محل جر بحرف جر","ما نافية، ولا محل للمصدر المؤول","ما مصدرية، والمصدر المؤول في محل رفع فاعل"],3]
+];
+/* كل سؤال مقالي: [السؤال، الإجابة النموذجية، مفاهيم جوهرية: كل مفهوم له بدائل ومرادفات، ويكفي حضور كل المفاهيم بأي ترتيب وبأي صياغة] */
+const ESSAY=[
+["أعرب ما تحته خط: «لن يخيبَ من اجتهدَ في عمله» (يخيبَ).",
+"فعل مضارع منصوب بلن وعلامة نصبه الفتحة الظاهرة",
+[["منصوب"],["لن"],["فتحه","فتحة"]]],
+["صوّب الخطأ في الجملة الآتية مع التعليل: «لا تهملُ دروسَك» (المقصود النهي).",
+"الصواب: لا تهملْ دروسك؛ لأن لا ناهية تجزم الفعل المضارع وعلامة جزمه السكون",
+[["تهمل"],["ناهيه","نهي"],["مجزوم","جزم","سكون"]]],
+["اجعل جواب الشرط مقترنًا بالفاء في الجملة الآتية وغيّر ما يلزم: «إن تذاكرْ تنجحْ».",
+"إن تذاكر فسوف تنجح (أو: فأنت ناجح / فلن تخيب)",
+[["فسوف","فانت","فلن","فالنجاح","فستنجح","فانك"]]],
+["علّل وجوب توكيد الفعل بالنون في: «والله لأنصرنَّ الحقَّ».",
+"لأنه جواب قسم مثبت متصل بلام القسم دال على الاستقبال",
+[["قسم"],["لام"],["استقبال","مستقبل"],["مثبت","غير منفي","مش منفي"]]],
+["هات مصدرًا ميميًّا من الفعل «سعى» وضعه في جملة من إنشائك.",
+"مسعى، مثل: مسعى الطالب في طلب العلم محمود",
+[["مسعى","مسعي"]]],
+["حوّل المصدر المؤول إلى مصدر صريح في الجملة الآتية: «أحب أن أقرأَ القصصَ».",
+"أحب قراءة القصص",
+[["قراءه","قراءة"],["قصص"]]],
+["بيّن المحل الإعرابي للمصدر المؤول في: «أريد أن أسافرَ غدًا».",
+"المصدر المؤول «أن أسافر» في محل نصب مفعول به",
+[["نصب"],["مفعول"]]],
+["صُغ مصدرًا صناعيًّا من كلمة «حرّ» وضعه في جملة من إنشائك.",
+"الحرية، مثل: الحرية أغلى ما يملكه الإنسان",
+[["حريه","حرية"]]]
+];
+const SUPPORT=["برافو يا بطل، خلصت أول خمسة! كمّل بنفس التركيز، إنت ماشي صح.","جميل جدًا يا مولانا، عشر أسئلة عدّوا! خد نفس وكمّل، اللي جاي في مستواك.","إنت قدها يا بطل، وصلت لنص الامتحان! ركّز في كل سؤال لوحده ومتستعجلش.","أحسنت، عشرين سؤال خلصوا! فاضل القليل، كمّل بهدوء وثقة.","قربت تخلص يا بطل، فاضل خمسة بس! راجع إجاباتك على مهلك قبل التسليم.","آخر خطوة يا مولانا، إنت عملت مجهود جميل! سلّم وانت مطمئن، وبالتوفيق دايمًا."];
+const letters=["أ","ب","ج","د"];let chosen=new Array(MCQ.length).fill(-1);let supportIdx=0;
+const mcqEl=document.getElementById('mcq'),essEl=document.getElementById('essay');
+function addSupport(parent){const s=document.createElement('div');s.className='support';s.textContent=SUPPORT[supportIdx++%SUPPORT.length];parent.appendChild(s)}
+MCQ.forEach((q,i)=>{const d=document.createElement('div');d.className='card';
+d.innerHTML=`<div class="q"><span class="num">${i+1}</span>${q[0]}</div>`;
+q[1].forEach((o,j)=>{const b=document.createElement('button');b.className='opt';b.textContent=letters[j]+" - "+o;
+b.onclick=()=>{chosen[i]=j;d.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')};d.appendChild(b)});
+const f=document.createElement('div');f.className='fb';f.id='fb'+i;d.appendChild(f);mcqEl.appendChild(d);
+if((i+1)%5===0)addSupport(mcqEl)});
+ESSAY.forEach((q,i)=>{const d=document.createElement('div');d.className='card';
+d.innerHTML=`<div class="q"><span class="num">${i+23}</span>${q[0]}</div><textarea id="es${i}" placeholder="اكتب إجابتك هنا بصياغتك براحتك..."></textarea><div class="fb" id="efb${i}"></div>`;
+essEl.appendChild(d);if((i+23)%5===0)addSupport(essEl)});
+/* تطبيع عربي: تشكيل وهمزات وتاء مربوطة وألف مقصورة وحروف زائدة */
+function norm(s){return (s||'').replace(/[ً-ٰٟـ]/g,'').replace(/[إأآ]/g,'ا').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^ء-ي0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
+function stem(w){let x=w;if(x.startsWith('وال')&&x.length>4)x=x.slice(3);else if(x.startsWith('ال')&&x.length>3)x=x.slice(2);else if(x.startsWith('و')&&x.length>3)x=x.slice(1);return x}
+function wordMatch(a,b){a=stem(a);b=stem(b);if(a===b)return true;
+if(a.length>=2&&b.length>=2&&(a.includes(b)||b.includes(a)))return true;
+/* اختلاف حرف واحد في كلمة طويلة لا يفسد الإجابة */
+if(Math.abs(a.length-b.length)<=1&&a.length>=4){let d=0;const m=Math.min(a.length,b.length);
+for(let i=0;i<m;i++)if(a[i]!==b[i])d++;if(d<=1)return true}return false}
+function conceptHit(words,alts){return alts.some(alt=>{const parts=norm(alt).split(' ');
+return parts.every(p=>words.some(w=>wordMatch(w,p)))})}
+function accept(ans,model,concepts){const a=norm(ans);if(!a)return false;
+const words=a.split(' ');
+/* يكفي حضور كل المفاهيم الجوهرية بأي ترتيب وبأي مرادف، وكلمات الحشو لا تضر */
+if(concepts.every(c=>conceptHit(words,c)))return true;
+/* أو حضور أغلب المفاهيم مع تشابه عام مع النموذجية */
+const hits=concepts.filter(c=>conceptHit(words,c)).length;
+if(concepts.length>1&&hits>=concepts.length-1){
+const mw=norm(model).split(' ');const common=mw.filter(w=>words.some(x=>wordMatch(x,w))).length;
+if(common/Math.max(mw.length,1)>=0.45)return true}
+return false}
+let submitted=false;
+document.getElementById('submit').onclick=()=>{
+const name=document.getElementById('studentName').value.trim();
+if(!name){document.getElementById('nameErr').style.display='block';
+document.getElementById('studentName').scrollIntoView({behavior:'smooth'});return}
+if(submitted)return;submitted=true;
+let mcqScore=0,essScore=0;
+MCQ.forEach((q,i)=>{const ok=chosen[i]===q[2];if(ok)mcqScore++;
+const card=mcqEl.querySelectorAll('.card')[i];card.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;
+if(j===q[2])b.classList.add('good');else if(j===chosen[i])b.classList.add('bad')});
+const f=document.getElementById('fb'+i);f.className='fb '+(ok?'ok':'no');
+f.textContent=ok?'إجابة صحيحة، أحسنت يا بطل!':'الإجابة الصحيحة: '+letters[q[2]]+' - '+q[1][q[2]]});
+ESSAY.forEach((q,i)=>{const v=document.getElementById('es'+i).value;const ok=accept(v,q[1],q[2]);if(ok)essScore++;
+const f=document.getElementById('efb'+i);f.className='fb '+(ok?'ok':'no');
+f.textContent=(ok?'إجابة مقبولة، أحسنت! ':'راجع الإجابة النموذجية: ')+'الإجابة النموذجية: '+q[1]});
+const score=mcqScore+essScore,pct=Math.round(score/30*100);
+const msg=pct>=90?'ممتاز يا مولانا، إنت جاهز!':pct>=75?'جيد جدًا، قربت من القمة!':pct>=50?'جيد، راجع الغلطات وهتفرق معاك جدًا.':'لا بأس يا بطل، راجع الدروس وحاول تاني، إنت قدها!';
+const waText=`أنا الطالب: ${name}\nخلصت امتحان النحو الصعب — ثانية ثانوي عام نظام قديم\nدرجتي: ${score} من 30 (${pct}٪)\nالاختياري: ${mcqScore} من 22 — المقالي: ${essScore} من 8`;
+const waLink='https://wa.me/201098760731?text='+encodeURIComponent(waText);
+const r=document.getElementById('result');r.style.display='block';
+r.innerHTML=`<div style="font-size:19px;font-weight:800">نتيجة الطالب: ${name}</div><div class="score">${score} / 30</div><div style="font-size:20px;font-weight:800">النسبة: ${pct}٪ — الاختياري ${mcqScore} من 22، والمقالي ${essScore} من 8</div><p>${msg}</p><p>راجع تصحيح كل سؤال فوق، والإجابات النموذجية ظاهرة تحت كل سؤال مقالي.</p><a class="wa" href="${waLink}" target="_blank" rel="noopener">إرسال النتيجة للمستر على واتساب</a><p style="font-weight:700">دوس الزر وهيفتح واتساب برسالة جاهزة فيها اسمك ودرجتك، وانت اللي هتدوس إرسال بنفسك عشان توصل للمستر.</p>`;
+r.scrollIntoView({behavior:'smooth'})};
+</script></body></html>
