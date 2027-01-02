@@ -16,7 +16,7 @@ input,textarea{width:100%;font:inherit;font-size:18px;border:2px solid #99d5c9;b
 .opt.sel{background:#ccfbf1;border-color:#0d9488;font-weight:800}.opt.good{background:#d1fae5;border-color:#059669}.opt.bad{background:#fee2e2;border-color:#dc2626}
 button{font-family:Cairo;font-weight:900;cursor:pointer;border:0;border-radius:15px;padding:13px 20px;font-size:18px}
 .main{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;width:100%;margin-top:16px}
-.reveal{background:#e0f2fe;color:#075985;margin-top:14px}.next{background:#059669;color:#fff;margin-top:14px;margin-inline-start:8px}
+.next{background:#059669;color:#fff;margin-top:14px;margin-inline-start:8px}
 .fb{display:none;margin-top:14px;border-radius:14px;padding:12px 16px;font-weight:700}.fb.ok{display:block;background:#d1fae5;color:#065f46}.fb.no{display:block;background:#fee2e2;color:#991b1b}.fb.info{display:block;background:#fef3c7;color:#78350f}
 .support{display:none;background:linear-gradient(135deg,#fef3c7,#d1fae5);border:2px dashed #f59e0b;border-radius:16px;padding:14px;margin-top:16px;font-weight:900;font-size:19px;text-align:center;color:#065f46}
 .score{font-family:Cairo;font-size:56px;font-weight:900;color:#047857;text-align:center}.wa{display:block;text-align:center;background:#22c55e;color:#fff;text-decoration:none;font-family:Cairo;font-weight:900;font-size:19px;border-radius:15px;padding:14px;margin-top:14px}
@@ -26,13 +26,13 @@ button{font-family:Cairo;font-weight:900;cursor:pointer;border:0;border-radius:1
 <div class="chips"><span class="chip">35 سؤال اختياري</span><span class="chip">15 سؤال مقالي</span><span class="chip">المجموع 50 نقطة</span></div></header>
 <section class="card" id="start"><label class="q">اسم الطالب (إلزامي)</label>
 <input id="name" placeholder="اكتب اسمك ثلاثي هنا">
-<p>في المقالي اكتب بصياغتك، التصحيح مرن وبيقبل القريب في المعنى. ولو بتحلوا مع المستر، استخدموا زر «إظهار الإجابة والتعليل» بعد ما تجاوبوا.</p>
+<p>في المقالي اكتب بصياغتك، التصحيح مرن وبيقبل القريب في المعنى.</p>
 <button class="main" id="go">ابدأ الامتحان</button><p id="err" style="color:#dc2626;font-weight:800"></p></section>
 <section class="card hide" id="exam"><div style="display:flex;justify-content:space-between;font-weight:900"><span id="prog"></span><span id="branch" class="branch"></span></div>
 <div class="bar"><i id="fill"></i></div><div class="support" id="support"></div>
 <div class="passage hide" id="passage"></div><p class="q" id="qtext"></p><div id="opts"></div>
 <textarea id="ans" class="hide" placeholder="اكتب إجابتك هنا بصياغتك"></textarea>
-<button class="reveal" id="reveal">إظهار الإجابة والتعليل</button><button class="next" id="next">التالي</button>
+<button class="next" id="next">التالي</button>
 <div class="fb" id="fb"></div></section>
 <section class="card hide" id="result"></section></div>
 <script>
@@ -52,17 +52,16 @@ const sup=$('support');if(i>0&&i%5===0){sup.textContent=SUPPORT[(i/5)-1]||'كم�
 const box=$('opts');box.innerHTML='';$('ans').classList.toggle('hide',q.type!=='essay');$('ans').value='';
 if(q.type==='mcq')q.o.forEach((o,j)=>{const b=document.createElement('button');b.className='opt';b.textContent='أبجد'[j]+') '+o;
 b.onclick=()=>{if(checked)return;sel=j;[...box.children].forEach((c,k)=>c.classList.toggle('sel',k===j))};box.appendChild(b)});}
-function check(revealOnly){const q=Q[i];if(checked)return true;let ok=false,msg='';
-if(q.type==='mcq'){if(sel<0&&!revealOnly){alert('اختر إجابة أولًا يا بطل');return false}
+function check(){const q=Q[i];if(checked)return true;let ok=false,msg='';
+if(q.type==='mcq'){if(sel<0){alert('اختر إجابة أولًا يا بطل');return false}
 ok=sel===q.a;[...$('opts').children].forEach((c,k)=>{if(k===q.a)c.classList.add('good');else if(k===sel)c.classList.add('bad')});
-msg=(revealOnly?'الإجابة الصحيحة: ':'')+'('+'أبجد'[q.a]+') '+q.o[q.a]+' — '+q.e;}
-else{const a=$('ans').value.trim();if(!a&&!revealOnly){alert('اكتب إجابتك أولًا يا بطل');return false}
+msg='('+'أبجد'[q.a]+') '+q.o[q.a]+' — '+q.e;}
+else{const a=$('ans').value.trim();if(!a){alert('اكتب إجابتك أولًا يا بطل');return false}
 ok=a&&gradeEssay(a,q.g);msg='الإجابة النموذجية: '+q.m+' — '+q.e;}
-checked=true;if(ok&&!revealOnly)score++;
-const fb=$('fb');fb.className='fb '+(revealOnly?'info':ok?'ok':'no');
-fb.textContent=(revealOnly?'👀 ':ok?'✅ أحسنت! ':'❌ راجع دي: ')+msg;return true;}
-$('reveal').onclick=()=>check(true);
-$('next').onclick=()=>{if(!checked&&!check(false))return;
+checked=true;if(ok)score++;
+const fb=$('fb');fb.className='fb '+(ok?'ok':'no');
+fb.textContent=(ok?'✅ أحسنت! ':'❌ راجع دي: ')+msg;return true;}
+$('next').onclick=()=>{if(!checked){check();return}
 if(i<49){i++;show()}else finish();};
 $('go').onclick=()=>{student=$('name').value.trim();if(student.length<3){$('err').textContent='اكتب اسمك أولًا عشان نبدأ يا بطل';return}
 $('start').classList.add('hide');$('exam').classList.remove('hide');show();};
